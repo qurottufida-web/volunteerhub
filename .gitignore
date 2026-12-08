@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.env
+*.zip
+
+# Rahasia dan data pendaftar (jangan di-commit)
+api/config.php
+data/*.php

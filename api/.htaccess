@@ -1,0 +1,4 @@
+# config.php tidak boleh dibuka lewat browser (PHP juga tidak menampilkannya, ini lapisan tambahan)
+<Files "config.php">
+  Require all denied
+</Files>

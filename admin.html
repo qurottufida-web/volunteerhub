@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VolunteerHub — Admin · Ringkasan</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#451522">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="route-bar" id="route-bar" aria-hidden="true"></div>
+
+  <!-- Sprite ikon -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="a-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5" rx="1.5"/><rect x="13.5" y="11" width="7.5" height="10" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/></symbol>
+      <symbol id="a-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/></symbol>
+      <symbol id="a-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+      <symbol id="a-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+      <symbol id="a-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12A9 9 0 0 1 18.5 5.8L21 8M21 3v5h-5M3 21v-5h5"/></symbol>
+      <symbol id="a-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="a-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+      <symbol id="a-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="a-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+      <symbol id="a-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="a-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/></symbol>
+      <symbol id="a-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+      <symbol id="i-vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+      <symbol id="i-vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <!-- APLIKASI ADMIN -->
+  <div class="admin-app" id="app-view" hidden>
+
+    <aside class="sidebar" id="sidebar" aria-label="Menu admin">
+      <div class="sidebar-head">
+        <a class="brand brand-light" href="index.html" aria-label="VolunteerHub, buka website publik">
+          <span class="brand-mark" aria-hidden="true">V</span><span>VOLUNTEERHUB</span>
+        </a>
+        <button type="button" class="drawer-close" id="btn-menu-close" aria-label="Tutup menu admin">
+          <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <nav class="side-nav" aria-label="Navigasi admin">
+        <a href="#ringkasan" id="nav-ringkasan" data-view="ringkasan"><svg class="icon-sm" aria-hidden="true"><use href="#a-grid"/></svg><span>Ringkasan</span></a>
+        <a href="#data" id="nav-data" data-view="data"><svg class="icon-sm" aria-hidden="true"><use href="#a-users"/></svg><span>Data Pendaftar</span><span class="nav-badge" id="nav-badge" hidden></span></a>
+        <a href="index.html"><svg class="icon-sm" aria-hidden="true"><use href="#a-globe"/></svg><span>Lihat Website</span></a>
+      </nav>
+      <button type="button" class="side-logout" id="btn-logout"><svg class="icon-sm" aria-hidden="true"><use href="#a-out"/></svg><span>Keluar</span></button>
+    </aside>
+    <div class="sidebar-scrim" id="scrim" hidden></div>
+
+    <div class="admin-shell">
+      <header class="admin-bar">
+        <button type="button" class="menu-btn" id="btn-menu" aria-expanded="false" aria-controls="sidebar" aria-label="Buka menu admin">
+          <svg class="icon-sm" aria-hidden="true"><use href="#a-menu"/></svg>
+        </button>
+        <p class="bar-status" id="last-update" role="status">Memuat data...</p>
+        <div class="bar-actions">
+          <button type="button" class="sound-toggle" data-sound-toggle aria-pressed="false" title="Nyalakan suara notifikasi"><svg class="icon-sm i-off" aria-hidden="true"><use href="#i-vol-off"/></svg><svg class="icon-sm i-on" aria-hidden="true"><use href="#i-vol-on"/></svg><span class="sound-label">Suara: mati</span><span class="sr-only"> (notifikasi)</span></button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-refresh"><svg class="icon-sm spin-target" aria-hidden="true"><use href="#a-refresh"/></svg><span>Muat ulang</span></button>
+        </div>
+      </header>
+
+      <main class="admin-main" id="main" tabindex="-1">
+
+        <!-- ================= TAMPILAN 1: RINGKASAN ================= -->
+        <section id="view-ringkasan" class="admin-view" aria-labelledby="h-ringkasan">
+          <div class="view-head">
+            <div>
+              <h1 id="h-ringkasan" tabindex="-1">Ringkasan</h1>
+              <p class="text-muted">Gambaran singkat pendaftar relawan VolunteerHub.</p>
+            </div>
+            <a class="btn btn-primary btn-sm" href="#data">Lihat Data Pendaftar <svg class="icon-sm" aria-hidden="true"><use href="#a-arrow"/></svg></a>
+          </div>
+
+          <div class="stat-grid" id="stats">
+            <a class="stat-card stat-primary" href="#data" data-filter-status="" aria-label="Total pendaftar, lihat semua datanya">
+              <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#a-users"/></svg></span>
+              <span class="stat-label">Total Pendaftar</span><strong id="st-total" class="skeleton">0</strong>
+            </a>
+            <a class="stat-card" href="#data" data-filter-status="Menunggu" aria-label="Pendaftar berstatus menunggu, lihat daftarnya">
+              <span class="stat-icon is-wait"><svg class="icon" aria-hidden="true"><use href="#a-clock"/></svg></span>
+              <span class="stat-label">Menunggu</span><strong id="st-menunggu" class="skeleton">0</strong>
+            </a>
+            <a class="stat-card" href="#data" data-filter-status="Diterima" aria-label="Pendaftar diterima, lihat daftarnya">
+              <span class="stat-icon is-ok"><svg class="icon" aria-hidden="true"><use href="#a-check"/></svg></span>
+              <span class="stat-label">Diterima</span><strong id="st-diterima" class="c-success skeleton">0</strong>
+            </a>
+            <a class="stat-card" href="#data" data-filter-status="Ditolak" aria-label="Pendaftar ditolak, lihat daftarnya">
+              <span class="stat-icon is-no"><svg class="icon" aria-hidden="true"><use href="#a-x"/></svg></span>
+              <span class="stat-label">Ditolak</span><strong id="st-ditolak" class="c-error skeleton">0</strong>
+            </a>
+          </div>
+
+          <div class="callout" id="review-callout" hidden>
+            <p id="review-text"></p>
+            <a class="btn btn-primary btn-sm" href="#data" data-filter-status="Menunggu">Tinjau sekarang</a>
+          </div>
+
+          <div class="panel-grid">
+            <section class="panel" aria-labelledby="t-div">
+              <h2 class="panel-title" id="t-div">Pendaftar per Divisi</h2>
+              <div id="bars"></div>
+            </section>
+            <section class="panel" aria-labelledby="t-status">
+              <h2 class="panel-title" id="t-status">Status Pendaftar</h2>
+              <div class="donut-wrap">
+                <div class="donut" id="donut" role="img" aria-label="Diagram status pendaftar">
+                  <div class="donut-center"><strong id="donut-total">0</strong><span>total</span></div>
+                </div>
+                <ul class="legend">
+                  <li><i style="background:#B99A68"></i> Menunggu <b id="lg-menunggu">0</b></li>
+                  <li><i style="background:#2F7A55"></i> Diterima <b id="lg-diterima">0</b></li>
+                  <li><i style="background:#B3261E"></i> Ditolak <b id="lg-ditolak">0</b></li>
+                </ul>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel recent" aria-labelledby="t-recent">
+            <div class="panel-head">
+              <h2 class="panel-title" id="t-recent">Pendaftar Terbaru</h2>
+              <a class="link-arrow" href="#data">Lihat semua <svg class="icon-sm" aria-hidden="true"><use href="#a-arrow"/></svg></a>
+            </div>
+            <ul class="recent-list" id="recent-list"></ul>
+            <div class="empty-state" id="recent-empty" hidden>
+              <p class="empty-title">Belum ada pendaftar</p>
+              <p class="text-muted">Data akan muncul di sini setelah ada yang mengisi formulir pendaftaran.</p>
+              <a class="btn btn-outline btn-sm" href="index.html#daftar">Buka formulir pendaftaran</a>
+            </div>
+          </section>
+        </section>
+
+        <!-- ================= TAMPILAN 2: DATA PENDAFTAR ================= -->
+        <section id="view-data" class="admin-view" aria-labelledby="h-data" hidden>
+          <div class="view-head">
+            <div>
+              <a class="back-link" href="#ringkasan"><svg class="icon-sm" aria-hidden="true"><use href="#a-back"/></svg> Kembali ke Ringkasan</a>
+              <h1 id="h-data" tabindex="-1">Data Pendaftar</h1>
+              <p class="text-muted">Cari, tinjau, ubah status, atau hapus data pendaftar.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <form class="table-tools" role="search" aria-label="Cari dan saring pendaftar" onsubmit="return false">
+              <div class="tool-inputs">
+                <div class="tool-field tool-search">
+                  <label class="sr-only" for="f-search">Cari pendaftar</label>
+                  <svg class="icon-sm tool-icon" aria-hidden="true"><use href="#a-search"/></svg>
+                  <input class="field-control" type="search" id="f-search" placeholder="Cari nama, email, kota..." autocomplete="off">
+                </div>
+                <div class="tool-field">
+                  <label class="sr-only" for="f-division">Filter divisi</label>
+                  <select class="field-control" id="f-division"><option value="">Semua divisi</option></select>
+                </div>
+                <div class="tool-field">
+                  <label class="sr-only" for="f-status">Filter status</label>
+                  <select class="field-control" id="f-status">
+                    <option value="">Semua status</option>
+                    <option>Menunggu</option><option>Diterima</option><option>Ditolak</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-reset" hidden>Reset filter</button>
+              </div>
+            </form>
+
+            <div class="table-wrap" id="table-wrap">
+              <table class="data-table">
+                <caption class="sr-only">Daftar pendaftar relawan VolunteerHub</caption>
+                <thead>
+                  <tr><th scope="col">ID</th><th scope="col">Nama</th><th scope="col">Kontak</th><th scope="col">Divisi</th><th scope="col">Waktu daftar</th><th scope="col">Status</th><th scope="col">Aksi</th></tr>
+                </thead>
+                <tbody id="tbody"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="table-empty" hidden>
+              <p class="empty-title" id="empty-title">Belum ada data yang cocok</p>
+              <p class="text-muted" id="empty-text">Coba ubah kata kunci atau filter.</p>
+            </div>
+            <p class="table-count text-muted" id="table-count" role="status"></p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head"><h2 id="modal-title"></h2><button type="button" class="dialog-close" id="modal-close" aria-label="Tutup"><svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-foot" id="modal-foot"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

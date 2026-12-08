@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VolunteerHub — Connect. Contribute. Create Impact.</title>
+  <meta name="theme-color" content="#641F32">
+  <meta name="description" content="VolunteerHub: platform digital untuk menghubungkan individu dengan kesempatan menjadi relawan.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main" id="skip-link">Lewati ke konten utama</a>
+  <div class="route-bar" id="route-bar" aria-hidden="true"></div>
+
+  <!-- Sprite ikon (konsisten, gaya garis) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="i-vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+      <symbol id="i-vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="site-header" id="site-header">
+    <div class="container nav">
+      <a href="#top" class="brand" data-go="top" aria-label="VolunteerHub, kembali ke beranda">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>VOLUNTEERHUB</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu navigasi">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-menu" id="nav-menu">
+          <li><a class="nav-link" href="#top" data-go="top">Beranda</a></li>
+          <li><a class="nav-link" href="#tentang" data-go="tentang">Tentang Kami</a></li>
+          <li><a class="nav-link" href="#program" data-go="program">Program Relawan</a></li>
+          <li><a class="nav-link" href="#cara" data-go="cara">Cara Bergabung</a></li>
+          <li class="nav-login-item"><button type="button" class="btn btn-outline nav-login" id="btn-open-login" aria-haspopup="dialog"><svg class="icon-sm" aria-hidden="true"><use href="#i-user"/></svg> Masuk Admin</button></li>
+          <li class="nav-sound-item"><button type="button" class="sound-toggle" data-sound-toggle aria-pressed="false" title="Nyalakan suara notifikasi"><svg class="icon-sm i-off" aria-hidden="true"><use href="#i-vol-off"/></svg><svg class="icon-sm i-on" aria-hidden="true"><use href="#i-vol-on"/></svg><span class="sound-label">Suara: mati</span><span class="sr-only"> (notifikasi)</span></button></li>
+          <li><a class="btn btn-primary nav-cta" href="#daftar" data-go="daftar" id="nav-daftar">Daftar Sekarang</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- =====================================================
+         TAMPILAN 1: LANDING PAGE
+         ===================================================== -->
+    <div id="view-home">
+
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow" data-in style="--i:0">Platform Relawan Indonesia</span>
+            <h1 data-in style="--i:1">Small Acts, Create <span class="accent">Greater Impact.</span></h1>
+            <p class="lead" data-in style="--i:2">Temukan kesempatan untuk berbagi, berkontribusi, dan menciptakan perubahan positif bersama komunitas relawan.</p>
+            <div class="btn-row" data-in style="--i:3">
+              <a class="btn btn-primary" href="#program" data-go="program">Jelajahi Program <svg class="icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn-outline" href="#daftar" data-go="daftar">Bergabung Sekarang</a>
+            </div>
+            <ul class="hero-points" data-in style="--i:4">
+              <li><svg class="icon-sm" aria-hidden="true"><use href="#i-check"/></svg> Gratis bergabung</li>
+              <li><svg class="icon-sm" aria-hidden="true"><use href="#i-check"/></svg> Terbuka untuk semua</li>
+              <li><svg class="icon-sm" aria-hidden="true"><use href="#i-check"/></svg> Waktu fleksibel</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual" data-in>
+            <div class="photo">
+              <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1000&q=80"
+                   alt="Relawan bekerja sama dalam kegiatan sosial" loading="eager"
+                   onerror="this.parentNode.classList.add('is-fallback');this.remove()">
+            </div>
+            <div class="hero-badge">
+              <strong>5 Divisi</strong>
+              <span>program relawan sesuai minat dan keahlianmu</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="section section-white" id="tentang">
+        <div class="container about-grid">
+          <div class="about-visual" data-reveal>
+            <div class="photo">
+              <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1000&q=80"
+                   alt="Kegiatan komunitas relawan" loading="lazy" onerror="this.parentNode.classList.add('is-fallback');this.remove()">
+            </div>
+          </div>
+          <div data-reveal style="--i:1">
+            <span class="eyebrow">Tentang Kami</span>
+            <h2>More Than Volunteering.</h2>
+            <p class="lead">VolunteerHub adalah platform yang mempertemukan orang-orang yang peduli dengan kegiatan sosial yang membutuhkan tenaga dan gagasan mereka.</p>
+            <p class="text-muted">Visi kami sederhana: setiap orang punya ruang untuk berkontribusi. Kami menyediakan jalur yang jelas dari niat baik menuju aksi nyata, tanpa proses yang rumit.</p>
+            <div class="values">
+              <div class="value"><h3>Peduli</h3><p>Kami mengutamakan manusia dan kebutuhan nyata di lapangan.</p></div>
+              <div class="value"><h3>Terbuka</h3><p>Siapa pun boleh bergabung, dari pelajar hingga profesional.</p></div>
+              <div class="value"><h3>Berdampak</h3><p>Setiap kegiatan punya tujuan dan hasil yang bisa dirasakan.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIVISI -->
+      <section class="section" id="program">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div>
+              <span class="eyebrow">Program Relawan</span>
+              <h2>Pilih peran yang paling kamu minati.</h2>
+            </div>
+            <p class="text-muted">Lima divisi dirancang agar setiap orang bisa berkontribusi sesuai keahlian, minat, dan waktu yang dimiliki.</p>
+          </div>
+
+          <div class="division-grid">
+            <article class="division-card" data-reveal style="--i:0">
+              <div class="division-top"><span class="division-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><span class="division-no">01</span></div>
+              <h3>Education</h3>
+              <p>Mengajar, mendampingi belajar, dan membuka akses pengetahuan bagi anak serta remaja.</p>
+              <a class="division-link" href="#daftar" data-go="daftar" data-division="Education">Pilih divisi ini <svg class="icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </article>
+            <article class="division-card" data-reveal style="--i:1">
+              <div class="division-top"><span class="division-icon"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></span><span class="division-no">02</span></div>
+              <h3>Environment</h3>
+              <p>Aksi bersih lingkungan, penanaman pohon, dan kampanye gaya hidup berkelanjutan.</p>
+              <a class="division-link" href="#daftar" data-go="daftar" data-division="Environment">Pilih divisi ini <svg class="icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </article>
+            <article class="division-card" data-reveal style="--i:2">
+              <div class="division-top"><span class="division-icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="division-no">03</span></div>
+              <h3>Health &amp; Social</h3>
+              <p>Penyuluhan kesehatan, bakti sosial, dan pendampingan bagi kelompok yang membutuhkan.</p>
+              <a class="division-link" href="#daftar" data-go="daftar" data-division="Health &amp; Social">Pilih divisi ini <svg class="icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </article>
+            <article class="division-card" data-reveal style="--i:3">
+              <div class="division-top"><span class="division-icon"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></span><span class="division-no">04</span></div>
+              <h3>Media &amp; Documentation</h3>
+              <p>Foto, video, desain, dan penulisan untuk menceritakan kisah di balik setiap kegiatan.</p>
+              <a class="division-link" href="#daftar" data-go="daftar" data-division="Media &amp; Documentation">Pilih divisi ini <svg class="icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </article>
+            <article class="division-card" data-reveal style="--i:4">
+              <div class="division-top"><span class="division-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><span class="division-no">05</span></div>
+              <h3>Event &amp; Operations</h3>
+              <p>Perencanaan acara, logistik, dan koordinasi lapangan agar kegiatan berjalan lancar.</p>
+              <a class="division-link" href="#daftar" data-go="daftar" data-division="Event &amp; Operations">Pilih divisi ini <svg class="icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="section section-white" id="cara">
+        <div class="container">
+          <div data-reveal><span class="eyebrow">Cara Bergabung</span>
+          <h2>Tiga langkah sederhana.</h2></div>
+          <ol class="steps">
+            <li class="step" data-reveal style="--i:0">
+              <div class="step-no">01</div>
+              <h3>Explore Opportunities</h3>
+              <p>Telusuri lima divisi relawan dan pilih bidang yang paling sesuai dengan minat dan waktumu.</p>
+            </li>
+            <li class="step" data-reveal style="--i:1">
+              <div class="step-no">02</div>
+              <h3>Complete Registration</h3>
+              <p>Isi formulir pendaftaran singkat. Kami hanya meminta informasi yang benar-benar diperlukan.</p>
+            </li>
+            <li class="step" data-reveal style="--i:2">
+              <div class="step-no">03</div>
+              <h3>Make an Impact</h3>
+              <p>Tim kami menghubungimu, lalu kamu mulai berkontribusi bersama komunitas relawan.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="section">
+        <div class="container">
+          <div class="cta-panel" data-reveal>
+            <h2>Your Contribution Matters.</h2>
+            <p>Be part of something meaningful. Start your volunteering journey today.</p>
+            <a class="btn btn-light" href="#daftar" data-go="daftar">Join Our Community <svg class="icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =====================================================
+         TAMPILAN 2: HALAMAN PENDAFTARAN (FOKUS C4)
+         ===================================================== -->
+    <div id="view-register" hidden>
+      <section class="reg-page">
+        <div class="container reg-grid">
+
+          <section class="reg-aside" aria-labelledby="reg-title">
+            <span class="eyebrow">Pendaftaran Relawan</span>
+            <h1 id="reg-title">Mulai perjalanan relawanmu.</h1>
+            <p class="lead">Isi formulir di samping. Prosesnya sekitar lima menit, dan tim kami akan menghubungimu setelah data diperiksa.</p>
+            <div class="photo">
+              <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1000&q=80"
+                   alt="Relawan VolunteerHub" loading="lazy" onerror="this.parentNode.classList.add('is-fallback');this.remove()">
+            </div>
+            <ul class="info-list">
+              <li><span class="info-icon"><svg class="icon-sm" aria-hidden="true"><use href="#i-clock"/></svg></span><div><strong>Sekitar 5 menit</strong><span>Sembilan kolom singkat, dua di antaranya opsional.</span></div></li>
+              <li><span class="info-icon"><svg class="icon-sm" aria-hidden="true"><use href="#i-message"/></svg></span><div><strong>Dihubungi lewat WhatsApp</strong><span>Pastikan nomor aktif agar kami mudah menghubungimu.</span></div></li>
+              <li><span class="info-icon"><svg class="icon-sm" aria-hidden="true"><use href="#i-shield"/></svg></span><div><strong>Data dijaga</strong><span>Informasimu hanya dipakai untuk keperluan seleksi relawan.</span></div></li>
+            </ul>
+          </section>
+
+          <section class="form-card" id="form-card" aria-labelledby="form-title">
+
+            <!-- Formulir -->
+            <div id="form-wrap">
+              <h2 id="form-title">Formulir Pendaftaran</h2>
+              <p class="form-intro">Kolom bertanda <span class="req-mark" aria-hidden="true">*</span><span class="sr-only">bintang</span> wajib diisi.</p>
+
+              <div class="form-alert" id="form-alert" role="alert" tabindex="-1"></div>
+
+              <form id="reg-form" novalidate autocomplete="on">
+
+                <div class="form-row">
+                  <div class="field" data-field="nama">
+                    <label class="field-label" for="nama">Nama lengkap <span class="req" aria-hidden="true">*</span></label>
+                    <input class="field-control" type="text" id="nama" name="nama"
+                           required minlength="3" maxlength="80" autocomplete="name"
+                           placeholder="Contoh: Siti Rahma Putri"
+                           aria-describedby="hint-nama msg-nama">
+                    <span class="field-hint" id="hint-nama">Tulis sesuai nama asli. Hanya huruf dan spasi.</span>
+                    <p class="field-message" id="msg-nama"></p>
+                  </div>
+
+                  <div class="field" data-field="email">
+                    <label class="field-label" for="email">Email <span class="req" aria-hidden="true">*</span></label>
+                    <input class="field-control" type="email" id="email" name="email"
+                           required maxlength="254" inputmode="email" autocomplete="email"
+                           placeholder="nama@email.com"
+                           aria-describedby="hint-email msg-email">
+                    <span class="field-hint" id="hint-email">Gunakan email yang rutin kamu buka.</span>
+                    <p class="field-message" id="msg-email"></p>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="field" data-field="whatsapp">
+                    <label class="field-label" for="whatsapp">Nomor WhatsApp <span class="req" aria-hidden="true">*</span></label>
+                    <input class="field-control" type="tel" id="whatsapp" name="whatsapp"
+                           required maxlength="16" inputmode="tel" autocomplete="tel"
+                           placeholder="081234567890"
+                           aria-describedby="hint-whatsapp msg-whatsapp">
+                    <span class="field-hint" id="hint-whatsapp">Format 08xxxxxxxxxx atau +628xxxxxxxxxx.</span>
+                    <p class="field-message" id="msg-whatsapp"></p>
+                  </div>
+
+                  <div class="field" data-field="usia">
+                    <label class="field-label" for="usia">Usia <span class="req" aria-hidden="true">*</span></label>
+                    <input class="field-control" type="number" id="usia" name="usia"
+                           required min="15" max="60" step="1" inputmode="numeric"
+                           placeholder="Contoh: 21"
+                           aria-describedby="hint-usia msg-usia">
+                    <span class="field-hint" id="hint-usia">Usia relawan 15 sampai 60 tahun.</span>
+                    <p class="field-message" id="msg-usia"></p>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="field" data-field="kota">
+                    <label class="field-label" for="kota">Kota domisili <span class="req" aria-hidden="true">*</span></label>
+                    <input class="field-control" type="text" id="kota" name="kota"
+                           required minlength="2" maxlength="60" autocomplete="address-level2"
+                           placeholder="Contoh: Semarang"
+                           aria-describedby="hint-kota msg-kota">
+                    <span class="field-hint" id="hint-kota">Kota tempat kamu tinggal saat ini.</span>
+                    <p class="field-message" id="msg-kota"></p>
+                  </div>
+
+                  <div class="field" data-field="divisi">
+                    <label class="field-label" for="divisi">Pilihan divisi <span class="req" aria-hidden="true">*</span></label>
+                    <select class="field-control" id="divisi" name="divisi" required
+                            aria-describedby="hint-divisi msg-divisi">
+                      <option value="">Pilih satu divisi</option>
+                      <option value="Education">Education</option>
+                      <option value="Environment">Environment</option>
+                      <option value="Health &amp; Social">Health &amp; Social</option>
+                      <option value="Media &amp; Documentation">Media &amp; Documentation</option>
+                      <option value="Event &amp; Operations">Event &amp; Operations</option>
+                    </select>
+                    <span class="field-hint" id="hint-divisi">Pilih yang paling sesuai minatmu.</span>
+                    <p class="field-message" id="msg-divisi"></p>
+                  </div>
+                </div>
+
+                <div class="field" data-field="alasan">
+                  <label class="field-label" for="alasan">Alasan bergabung <span class="req" aria-hidden="true">*</span></label>
+                  <textarea class="field-control" id="alasan" name="alasan" rows="5"
+                            required minlength="30" maxlength="500"
+                            placeholder="Ceritakan apa yang mendorongmu menjadi relawan dan apa yang ingin kamu capai."
+                            aria-describedby="hint-alasan msg-alasan count-alasan"></textarea>
+                  <span class="field-hint" id="hint-alasan">Minimal 30 karakter, maksimal 500 karakter.</span>
+                  <span class="field-counter" id="count-alasan" aria-live="off">0 / 500</span>
+                  <p class="field-message" id="msg-alasan"></p>
+                </div>
+
+                <div class="field" data-field="pengalaman">
+                  <label class="field-label" for="pengalaman">Pengalaman organisasi <span class="opt">(opsional)</span></label>
+                  <textarea class="field-control" id="pengalaman" name="pengalaman" rows="4"
+                            maxlength="500"
+                            placeholder="Contoh: Anggota OSIS 2022, panitia bakti sosial kampus."
+                            aria-describedby="hint-pengalaman msg-pengalaman"></textarea>
+                  <span class="field-hint" id="hint-pengalaman">Boleh dikosongkan jika belum punya. Maksimal 500 karakter.</span>
+                  <p class="field-message" id="msg-pengalaman"></p>
+                </div>
+
+                <fieldset class="field" data-field="ketersediaan" aria-describedby="hint-ketersediaan msg-ketersediaan">
+                  <legend class="field-label">Ketersediaan waktu <span class="req" aria-hidden="true">*</span></legend>
+                  <div class="check-group">
+                    <label class="check"><input type="checkbox" name="ketersediaan" value="Hari kerja (Senin-Jumat)"> Hari kerja (Senin-Jumat)</label>
+                    <label class="check"><input type="checkbox" name="ketersediaan" value="Akhir pekan (Sabtu-Minggu)"> Akhir pekan (Sabtu-Minggu)</label>
+                    <label class="check"><input type="checkbox" name="ketersediaan" value="Malam hari (setelah pukul 18.00)"> Malam hari (setelah pukul 18.00)</label>
+                    <label class="check"><input type="checkbox" name="ketersediaan" value="Fleksibel menyesuaikan kegiatan"> Fleksibel menyesuaikan kegiatan</label>
+                  </div>
+                  <span class="field-hint" id="hint-ketersediaan">Centang semua waktu yang cocok untukmu.</span>
+                  <p class="field-message" id="msg-ketersediaan"></p>
+                </fieldset>
+
+                <!-- Honeypot anti-bot: jangan diisi -->
+                <div class="hp" aria-hidden="true">
+                  <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="btn-submit">
+                  <span class="spinner" aria-hidden="true"></span>
+                  <span class="btn-label">Kirim Pendaftaran</span>
+                </button>
+                <p class="form-note">Dengan mengirim, kamu menyetujui data dipakai untuk proses seleksi relawan.</p>
+              </form>
+            </div>
+
+            <!-- Panel sukses -->
+            <div class="success-panel" id="success-panel" hidden>
+              <div class="success-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div>
+              <h2 id="success-title" tabindex="-1">Pendaftaran berhasil dikirim</h2>
+              <p class="text-muted">Terima kasih sudah mau berkontribusi. Tim kami akan menghubungimu lewat WhatsApp atau email.</p>
+              <div class="reg-id" id="reg-id">VH-000000</div>
+              <p class="text-muted" style="font-size:var(--fs-small)">Simpan nomor pendaftaran ini sebagai referensi.</p>
+              <div class="btn-row">
+                <button type="button" class="btn btn-outline" id="btn-again">Daftarkan orang lain</button>
+                <a class="btn btn-primary" href="#top" data-go="top">Kembali ke Beranda</a>
+              </div>
+            </div>
+
+          </section>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer" id="kontak">
+    <div class="container footer-grid">
+      <div>
+        <a href="#top" class="brand brand-light" data-go="top" aria-label="VolunteerHub">
+          <span class="brand-mark" aria-hidden="true">V</span><span>VOLUNTEERHUB</span>
+        </a>
+        <p>Platform digital yang menghubungkan individu dengan kesempatan menjadi relawan dalam berbagai kegiatan sosial.</p>
+      </div>
+      <div>
+        <h2 class="footer-title">Navigasi</h2>
+        <nav aria-label="Navigasi footer"><ul class="footer-list">
+          <li><a href="#top" data-go="top">Beranda</a></li>
+          <li><a href="#tentang" data-go="tentang">Tentang Kami</a></li>
+          <li><a href="#program" data-go="program">Program Relawan</a></li>
+          <li><a href="#cara" data-go="cara">Cara Bergabung</a></li>
+          <li><a href="#daftar" data-go="daftar">Daftar Sekarang</a></li>
+        </ul></nav>
+      </div>
+      <div>
+        <h2 class="footer-title">Kontak</h2>
+        <ul class="footer-list">
+          <li><svg class="icon-sm" aria-hidden="true"><use href="#i-mail"/></svg><span>halo@volunteerhub.id</span></li>
+          <li><svg class="icon-sm" aria-hidden="true"><use href="#i-phone"/></svg><span>+62 812-0000-0000</span></li>
+          <li><svg class="icon-sm" aria-hidden="true"><use href="#i-pin"/></svg><span>Semarang, Jawa Tengah</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">&copy; <span id="year">2026</span> VolunteerHub. Semua hak dilindungi.</div>
+    </div>
+  </footer>
+
+  <!-- ============ POPUP LOGIN ADMIN (dibuka dari navbar) ============ -->
+  <div class="login-backdrop" id="login-modal" hidden>
+    <div class="login-dialog" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <div class="login-dialog-head">
+        <h2 id="login-title">Masuk Admin</h2>
+        <button type="button" class="dialog-close" id="login-close" aria-label="Tutup jendela masuk"><svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <p class="text-muted login-note">Khusus pengelola VolunteerHub untuk melihat dan mengelola data pendaftar.</p>
+      <form id="login-form" novalidate>
+        <div class="field" id="login-field">
+          <label class="field-label" for="password">Password <span class="req" aria-hidden="true">*</span></label>
+          <input class="field-control" type="password" id="password" name="password" required autocomplete="current-password" placeholder="Masukkan password admin" aria-describedby="login-msg">
+          <p class="field-message" id="login-msg" role="alert"></p>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="btn-login">
+          <span class="spinner" aria-hidden="true"></span><span class="btn-label">Masuk</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
